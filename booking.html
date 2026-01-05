@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จองห้องพัก - โรงแรม</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>📝 จองห้องพัก</h1>
+      <p>กรอกข้อมูลเพื่อยืนยันการจอง</p>
+    </div>
+  </header>
+
+  <nav>
+  <div class="container">
+    <ul>
+      <li><a href="index.html">🏠 หน้าแรก</a></li>
+      <li><a href="rooms.html">🛏️ ดูห้องพัก</a></li>
+      <li><a href="admin/index.html">👨‍💼 Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="container">
+    <div id="bookingContainer">
+      <div class="search-form">
+        <h2 style="margin-bottom: 1.5rem; color: #667eea;">รายละเอียดการจอง</h2>
+        
+        <div id="bookingSummary" style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+          <!-- Will be filled by JavaScript -->
+        </div>
+
+        <form id="bookingForm">
+          <h3 style="margin-bottom: 1rem; color: #667eea;">ข้อมูลผู้จอง</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อ-นามสกุล *</label>
+              <input type="text" id="guestName" required placeholder="กรอกชื่อ-นามสกุล">
+            </div>
+            <div class="form-group">
+              <label>เบอร์โทรศัพท์ *</label>
+              <input type="tel" id="guestPhone" required placeholder="08x-xxx-xxxx">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>อีเมล *</label>
+              <input type="email" id="guestEmail" required placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+              <label>จำนวนผู้เข้าพัก</label>
+              <input type="number" id="numGuests" min="1" value="2" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ความต้องการพิเศษ (ถ้ามี)</label>
+            <textarea id="specialRequests" rows="3" placeholder="เช่น ต้องการเตียงเสริม, ห้องสูบบุหรี่"></textarea>
+          </div>
+
+          <div id="error" class="error" style="display: none;"></div>
+          <div id="success" class="success" style="display: none;"></div>
+
+          <button type="submit" class="btn" id="submitBtn">
+            ยืนยันการจอง
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

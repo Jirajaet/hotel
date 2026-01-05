@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ค้นหาการจอง - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .search-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .search-input {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    .filter-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .filter-options input,
+    .filter-options select {
+      padding: 0.8rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+    }
+    .search-results {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .result-item {
+      padding: 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.3s;
+    }
+    .result-item:hover {
+      background: #f8f9fa;
+    }
+    .result-item:last-child {
+      border-bottom: none;
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .result-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      color: #666;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🔍 ค้นหาการจอง</h1>
+      <p>ค้นหาและกรองการจองอย่างละเอียด</p>
+    </div>
+  </header>
+
+  <nav>
+  <div class="container">
+    <ul>
+      <li><a href="../index.html">🏠 กลับหน้าแรก</a></li>
+      <li><a href="index.html">📊 Dashboard</a></li>
+      <li><a href="bookings.html">📝 จัดการการจอง</a></li>
+      <li><a href="rooms.html">🛏️ จัดการห้องพัก</a></li>
+      <li><a href="reports.html">📊 รายงาน</a></li>
+      <li><a href="search.html">🔍 ค้นหา</a></li>
+      <li><a href="customer-history.html">👤 ประวัติลูกค้า</a></li>
+      <li><a href="#" onclick="logout(); return false;" style="color: #ff6b6b;">🚪 ออกจากระบบ</a></li>
+    </ul>
+  </div>
+</nav>
+  <main class="container">
+    <!-- Search Box -->
+    <div class="search-box">
+      <h3 style="margin-bottom: 1rem; color: #667eea;">🔎 ค้นหาด่วน</h3>
+      <input 
+        type="text" 
+        id="quickSearch" 
+        class="search-input" 
+        placeholder="ค้นหาด้วยชื่อ, เบอร์โทร หรือเลขที่จอง..."
+        onkeyup="handleQuickSearch(event)"
+      >
+      
+      <h3 style="margin: 2rem 0 1rem; color: #667eea;">📋 ค้นหาแบบละเอียด</h3>
+      <div class="filter-options">
+        <div>
+          <label>วันเช็คอินเริ่มต้น:</label>
+          <input type="date" id="filterStartDate">
+        </div>
+        <div>
+          <label>วันเช็คอินสิ้นสุด:</label>
+          <input type="date" id="filterEndDate">
+        </div>
+        <div>
+          <label>สถานะ:</label>
+          <select id="filterStatus">
+            <option value="">ทั้งหมด</option>
+            <option value="pending">รอยืนยัน</option>
+            <option value="confirmed">ยืนยันแล้ว</option>
+            <option value="checked_in">เช็คอินแล้ว</option>
+            <option value="checked_out">เช็คเอาท์แล้ว</option>
+            <option value="cancelled">ยกเลิก</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="advancedSearch()" style="margin-top: 1rem;">
+        🔍 ค้นหา
+      </button>
+      <button class="btn" onclick="clearFilters()" style="margin-top: 1rem; background: #6c757d;">
+        ❌ ล้างตัวกรอง
+      </button>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">กำลังค้นหา...</div>
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <!-- Results -->
+    <div id="resultsContainer" style="display: none;">
+      <div class="search-results">
+        <h3 style="margin-bottom: 1rem; color: #667eea;">
+          ผลการค้นหา: <span id="resultCount">0</span> รายการ
+        </h3>
+        <div id="searchResults"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/admin.js"></script>
+<script>
+  let searchTimeout;
+
+  function handleQuickSearch(event) {
+    clearTimeout(searchTimeout);
+    const query = event.target.value.trim();
+    
+    if (query.length < 2) {
+      document.getElementById('resultsContainer').style.display = 'none';
+      return;
+    }
+
+    searchTimeout = setTimeout(() => {
+      quickSearch(query);
+    }, 500);
+  }
+
+  async function quickSearch(query) {
+    const loading = document.getElementById('loading');
+    const error = document.getElementById('error');
+
+    try {
+      loading.style.display = 'block';
+      error.style.display = 'none';
+
+      const response = await fetchAPI(`/bookings/search?query=${encodeURIComponent(query)}`);
+      
+      loading.style.display = 'none';
+      displayResults(response.data);
+
+    } catch (err) {
+      loading.style.display = 'none';
+      error.style.display = 'block';
+      error.textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+    }
+  }
+
+  async function advancedSearch() {
+  const loading = document.getElementById('loading');
+  const error = document.getElementById('error');
+  const startDate = document.getElementById('filterStartDate').value;
+  const endDate = document.getElementById('filterEndDate').value;
+  const status = document.getElementById('filterStatus').value;
+
+  // ถ้าไม่มีเงื่อนไขเลย ให้โหลดทั้งหมด
+  if (!startDate && !endDate && !status) {
+    alert('กรุณาเลือกเงื่อนไขในการค้นหาอย่างน้อย 1 อย่าง');
+    return;
+  }
+
+  try {
+    loading.style.display = 'block';
+    error.style.display = 'none';
+
+    const params = [];
+    if (startDate) params.push(`start_date=${startDate}`);
+    if (endDate) params.push(`end_date=${endDate}`);
+    if (status) params.push(`status=${status}`);
+    
+    // ถ้าไม่มี params เลย ไม่ต้องเรียก API
+    if (params.length === 0) {
+      loading.style.display = 'none';
+      return;
+    }
+    
+    const url = '/bookings/filter?' + params.join('&');
+    const response = await fetchAPI(url);
+    
+    loading.style.display = 'none';
+    displayResults(response.data);
+
+  } catch (err) {
+    loading.style.display = 'none';
+    error.style.display = 'block';
+    error.textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+  }
+}
+  function displayResults(bookings) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    const searchResults = document.getElementById('searchResults');
+    const resultCount = document.getElementById('resultCount');
+
+    resultsContainer.style.display = 'block';
+    resultCount.textContent = bookings.length;
+
+    if (bookings.length === 0) {
+      searchResults.innerHTML = '<p class="empty-state">ไม่พบผลการค้นหา</p>';
+      return;
+    }
+
+    searchResults.innerHTML = bookings.map(booking => `
+      <div class="result-item">
+        <div class="result-header">
+          <div>
+            <h4 style="color: #667eea; margin-bottom: 0.3rem;">${booking.booking_number}</h4>
+            <div>${getStatusBadge(booking.status)} ${getPaymentBadge(booking.payment_status)}</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 1.3rem; font-weight: bold; color: #667eea;">
+              ${formatPrice(booking.total_price)}
+            </div>
+          </div>
+        </div>
+        <div class="result-details">
+          <div><strong>👤 ชื่อ:</strong><br>${booking.guest_name || '-'}</div>
+          <div><strong>📞 เบอร์:</strong><br>${booking.guest_phone || '-'}</div>
+          <div><strong>📧 อีเมล:</strong><br>${booking.guest_email || '-'}</div>
+          <div><strong>🛏️ ห้อง:</strong><br>${booking.rooms?.room_number || '-'} (${booking.rooms?.room_types?.name || '-'})</div>
+          <div><strong>📅 เช็คอิน:</strong><br>${formatDate(booking.check_in_date)}</div>
+          <div><strong>📅 เช็คเอาท์:</strong><br>${formatDate(booking.check_out_date)}</div>
+          <div><strong>🌙 จำนวนคืน:</strong><br>${booking.total_nights} คืน</div>
+          <div><strong>👥 จำนวนผู้เข้าพัก:</strong><br>${booking.num_guests} คน</div>
+        </div>
+        ${booking.special_requests ? `
+          <div style="margin-top: 1rem; padding: 0.8rem; background: #f8f9fa; border-radius: 5px;">
+            <strong>📝 ความต้องการพิเศษ:</strong><br>${booking.special_requests}
+          </div>
+        ` : ''}
+        <div style="margin-top: 1rem;">
+          <button class="btn" onclick="window.location.href='customer-history.html?phone=${booking.guest_phone}'">
+            ดูประวัติลูกค้า
+          </button>
+          <button class="btn" onclick="printReceipt('${booking.id}')" style="background: #6c757d; margin-left: 0.5rem;">
+            🖨️ พิมพ์ใบเสร็จ
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function clearFilters() {
+    document.getElementById('quickSearch').value = '';
+    document.getElementById('filterStartDate').value = '';
+    document.getElementById('filterEndDate').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('resultsContainer').style.display = 'none';
+  }
+
+  async function printReceipt(bookingId) {
+    try {
+      const response = await fetchAPI(`/bookings/${bookingId}`);
+      const booking = response.data;
+      
+      const printWindow = window.open('', '_blank');
+      printWindow.document.write(generateReceiptHTML(booking));
+      printWindow.document.close();
+      printWindow.print();
+      
+    } catch (error) {
+      alert('❌ ไม่สามารถพิมพ์ใบเสร็จได้: ' + error.message);
+    }
+  }
+
+
+</script>
+</body>
+</html>

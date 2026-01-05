@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการห้องพัก - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .admin-room-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .room-status {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .status-available { 
+      background: #d4edda; 
+      color: #155724; 
+    }
+
+    .status-occupied { 
+      background: #fff3cd; 
+      color: #856404; 
+    }
+
+    .status-maintenance { 
+      background: #f8d7da; 
+      color: #721c24; 
+    }
+
+    .room-actions {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .room-actions button {
+      flex: 1;
+      min-width: 100px;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: opacity 0.3s;
+    }
+
+    .room-actions button:hover { 
+      opacity: 0.8; 
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal.large {
+      max-width: 700px;
+    }
+
+    .modal h3 {
+      color: #667eea;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    /* Maintenance Items */
+    .maintenance-category {
+      margin-bottom: 1.5rem;
+    }
+
+    .maintenance-category h4 {
+      color: #333;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #eee;
+      font-size: 0.95rem;
+    }
+
+    .maintenance-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .maintenance-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .maintenance-item:hover {
+      background: #e9ecef;
+    }
+
+    .maintenance-item.selected {
+      background: #fff3cd;
+      border-color: #ffc107;
+    }
+
+    .maintenance-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .maintenance-item label {
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    /* Custom Issue Input */
+    .custom-issue {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .custom-issue label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .custom-issue input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+
+    .custom-issue input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    /* Priority Selection */
+    .priority-section {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+
+    .priority-section label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .priority-options {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .priority-option {
+      flex: 1;
+      padding: 0.75rem;
+      text-align: center;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .priority-option:hover {
+      border-color: #667eea;
+    }
+
+    .priority-option.selected {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+    }
+
+    .priority-option.low { 
+      border-color: #28a745; 
+    }
+
+    .priority-option.low.selected { 
+      background: #28a745; 
+    }
+
+    .priority-option.medium { 
+      border-color: #ffc107; 
+    }
+
+    .priority-option.medium.selected { 
+      background: #ffc107; 
+      color: #333; 
+    }
+
+    .priority-option.high { 
+      border-color: #dc3545; 
+    }
+
+    .priority-option.high.selected { 
+      background: #dc3545; 
+    }
+
+    /* Modal Buttons */
+    .modal-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .modal-actions button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-confirm {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    /* Maintenance Badge */
+    .maintenance-badge {
+      display: inline-block;
+      background: #f8d7da;
+      color: #721c24;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      margin: 0.2rem;
+    }
+
+    .maintenance-list {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: #fff5f5;
+      border-radius: 8px;
+      border-left: 4px solid #dc3545;
+    }
+
+    .maintenance-list-title {
+      font-weight: 600;
+      color: #dc3545;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .priority-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .priority-low { 
+      background: #d4edda; 
+      color: #155724; 
+    }
+
+    .priority-medium { 
+      background: #fff3cd; 
+      color: #856404; 
+    }
+
+    .priority-high { 
+      background: #f8d7da; 
+      color: #721c24; 
+    }
+
+    /* History Styles */
+    .history-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #667eea;
+    }
+
+    .history-item.completed {
+      border-left-color: #28a745;
+    }
+
+    .history-item.pending {
+      border-left-color: #ffc107;
+    }
+
+    .history-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .history-item-date {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .history-item-status {
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .history-status-completed { 
+      background: #d4edda; 
+      color: #155724; 
+    }
+
+    .history-status-pending { 
+      background: #fff3cd; 
+      color: #856404; 
+    }
+
+    .history-status-in_progress { 
+      background: #cce5ff; 
+      color: #004085; 
+    }
+
+    .history-item-issues {
+      margin: 0.5rem 0;
+    }
+
+    .history-item-tech {
+      font-size: 0.85rem;
+      color: #333;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed #ddd;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+
+    /* Complete Form */
+    .complete-form {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #e8f5e9;
+      border-radius: 8px;
+    }
+
+    .complete-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .complete-form input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+
+    .complete-form input:focus {
+      outline: none;
+      border-color: #28a745;
+    }
+
+    /* Button Extra */
+    .btn-history {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background: #17a2b8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-history:hover {
+      opacity: 0.8;
+    }
+
+    .btn-complete-maintenance {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-complete-maintenance:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🛏️ จัดการห้องพัก</h1>
+      <p>ดูและจัดการสถานะห้องพัก</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="../index.html">🏠 กลับหน้าแรก</a></li>
+        <li><a href="index.html">📊 Dashboard</a></li>
+        <li><a href="bookings.html">📝 จัดการการจอง</a></li>
+        <li><a href="rooms.html">🛏️ จัดการห้องพัก</a></li>
+        <li><a href="reports.html">📊 รายงาน</a></li>
+        <li><a href="search.html">🔍 ค้นหา</a></li>
+        <li><a href="customer-history.html">👤 ประวัติลูกค้า</a></li>
+        <li><a href="#" onclick="logout(); return false;" style="color: #ff6b6b;">🚪 ออกจากระบบ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+      <h3 style="margin-bottom: 1rem;">กรองห้องพัก</h3>
+      <select id="statusFilter" onchange="filterRooms()" style="padding: 0.5rem 1rem; border: 2px solid #e0e0e0; border-radius: 5px; margin-right: 1rem;">
+        <option value="">ทั้งหมด</option>
+        <option value="available">ว่าง</option>
+        <option value="occupied">มีผู้เข้าพัก</option>
+        <option value="maintenance">ซ่อมบำรุง</option>
+      </select>
+      <button class="btn" onclick="loadRooms()">🔄 รีเฟรช</button>
+    </div>
+
+    <div id="loading" class="loading">กำลังโหลดข้อมูล...</div>
+    <div id="error" class="error" style="display: none;"></div>
+    
+    <div id="roomsGrid" class="rooms-grid"></div>
+  </main>
+
+  <!-- Maintenance Modal -->
+  <div class="modal-overlay" id="maintenanceModal">
+    <div class="modal">
+      <h3>🔧 แจ้งซ่อมบำรุง - ห้อง <span id="modalRoomNumber"></span></h3>
+      
+      <div class="maintenance-category">
+        <h4>🚿 ห้องน้ำ</h4>
+        <div class="maintenance-items">
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ชักโครกตัน">
+            <label>ชักโครกตัน</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ฝักบัวเสีย">
+            <label>ฝักบัวเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="อ่างล้างหน้าตัน">
+            <label>อ่างล้างหน้าตัน</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="น้ำรั่ว">
+            <label>น้ำรั่ว</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="เครื่องทำน้ำอุ่นเสีย">
+            <label>เครื่องทำน้ำอุ่นเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="กระจกแตก">
+            <label>กระจกแตก</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="maintenance-category">
+        <h4>💡 ไฟฟ้า</h4>
+        <div class="maintenance-items">
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="หลอดไฟเสีย">
+            <label>หลอดไฟเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ปลั๊กไฟเสีย">
+            <label>ปลั๊กไฟเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="สวิตช์ไฟเสีย">
+            <label>สวิตช์ไฟเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ไฟฟ้าลัดวงจร">
+            <label>ไฟฟ้าลัดวงจร</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="maintenance-category">
+        <h4>❄️ เครื่องใช้ไฟฟ้า</h4>
+        <div class="maintenance-items">
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="แอร์เสีย">
+            <label>แอร์เสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="แอร์ไม่เย็น">
+            <label>แอร์ไม่เย็น</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ทีวีเสีย">
+            <label>ทีวีเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ตู้เย็นเสีย">
+            <label>ตู้เย็นเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="เซฟเสีย">
+            <label>เซฟเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ไดร์เป่าผมเสีย">
+            <label>ไดร์เป่าผมเสีย</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="maintenance-category">
+        <h4>🚪 เฟอร์นิเจอร์/อื่นๆ</h4>
+        <div class="maintenance-items">
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ประตูเสีย">
+            <label>ประตูเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="กุญแจเสีย">
+            <label>กุญแจเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="หน้าต่างเสีย">
+            <label>หน้าต่างเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="ม่านเสีย">
+            <label>ม่านเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="เตียงเสีย">
+            <label>เตียงเสีย</label>
+          </div>
+          <div class="maintenance-item" onclick="toggleItem(this)">
+            <input type="checkbox" value="โต๊ะ/เก้าอี้เสีย">
+            <label>โต๊ะ/เก้าอี้เสีย</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-issue">
+        <label>📝 ระบุปัญหาอื่นๆ:</label>
+        <input type="text" id="customIssue" placeholder="พิมพ์ปัญหาที่ต้องการแจ้ง...">
+      </div>
+
+      <div class="priority-section">
+        <label>⚡ ระดับความเร่งด่วน:</label>
+        <div class="priority-options">
+          <div class="priority-option low" onclick="selectPriority(this, 'low')">
+            🟢 ปกติ
+          </div>
+          <div class="priority-option medium selected" onclick="selectPriority(this, 'medium')">
+            🟡 ปานกลาง
+          </div>
+          <div class="priority-option high" onclick="selectPriority(this, 'high')">
+            🔴 เร่งด่วน
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeMaintenanceModal()">❌ ยกเลิก</button>
+        <button class="btn-confirm" onclick="confirmMaintenance()">✅ ยืนยันแจ้งซ่อม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal large">
+      <h3>📋 ประวัติการซ่อม - ห้อง <span id="historyRoomNumber"></span></h3>
+      
+      <div id="historyList" class="history-list">
+        <!-- History items will be loaded here -->
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeHistoryModal()">❌ ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Maintenance Modal -->
+  <div class="modal-overlay" id="completeModal">
+    <div class="modal">
+      <h3>✅ บันทึกซ่อมเสร็จ - ห้อง <span id="completeRoomNumber"></span></h3>
+      
+      <div id="currentIssues" style="margin-bottom: 1rem;">
+        <!-- Current issues will be shown here -->
+      </div>
+
+      <div class="complete-form">
+        <label>👷 ชื่อช่าง/บริษัทที่ซ่อม:</label>
+        <input type="text" id="technicianName" placeholder="กรอกชื่อช่างหรือบริษัท...">
+        
+        <label>📝 หมายเหตุเพิ่มเติม (ถ้ามี):</label>
+        <input type="text" id="completeNotes" placeholder="หมายเหตุ...">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeCompleteModal()">❌ ยกเลิก</button>
+        <button class="btn-success" onclick="confirmComplete()">✅ ยืนยันซ่อมเสร็จ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // ==================== Global Variables ====================
+    let currentMaintenanceRoomId = null;
+    let currentHistoryRoomId = null;
+    let currentCompleteRoomId = null;
+    let currentMaintenanceRecordId = null;
+    let selectedPriority = 'medium';
+
+    // Load rooms on page load
+    loadRooms();
+
+    // ==================== Display Rooms ====================
+    function displayRooms(rooms) {
+      const grid = document.getElementById('roomsGrid');
+
+      if (rooms.length === 0) {
+        grid.innerHTML = '<p class="empty-state">ไม่พบห้องพัก</p>';
+        return;
+      }
+
+      grid.innerHTML = rooms.map(room => {
+        // Parse maintenance issues from notes
+        let maintenanceHTML = '';
+        let showCompleteButton = false;
+        
+        if (room.status === 'maintenance' && room.notes) {
+          try {
+            const maintenanceData = JSON.parse(room.notes);
+            if (maintenanceData.issues && maintenanceData.issues.length > 0) {
+              showCompleteButton = true;
+              const priorityText = {
+                low: '🟢 ปกติ',
+                medium: '🟡 ปานกลาง', 
+                high: '🔴 เร่งด่วน'
+              };
+              maintenanceHTML = `
+                <div class="maintenance-list">
+                  <div class="maintenance-list-title">
+                    🔧 รายการซ่อม
+                    <span class="priority-badge priority-${maintenanceData.priority || 'medium'}">
+                      ${priorityText[maintenanceData.priority] || '🟡 ปานกลาง'}
+                    </span>
+                  </div>
+                  ${maintenanceData.issues.map(issue => `<span class="maintenance-badge">${issue}</span>`).join('')}
+                  ${maintenanceData.date ? `<div style="font-size: 0.75rem; color: #666; margin-top: 0.5rem;">📅 แจ้งเมื่อ: ${maintenanceData.date}</div>` : ''}
+                </div>
+              `;
+            }
+          } catch (e) {
+            // If notes is not JSON, show as regular note
+            maintenanceHTML = `<p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">📝 ${room.notes}</p>`;
+          }
+        } else if (room.notes && room.status !== 'maintenance') {
+          maintenanceHTML = `<p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">📝 ${room.notes}</p>`;
+        }
+
+        return `
+          <div class="admin-room-card">
+            <h3 style="color: #667eea; margin-bottom: 0.5rem;">ห้อง ${room.room_number}</h3>
+            <p><strong>${room.room_types?.name || '-'}</strong></p>
+            <p>ชั้น ${room.floor}</p>
+            <p>${formatPrice(room.room_types?.base_price || 0)}/คืน</p>
+            <span class="room-status status-${room.status}">
+              ${room.status === 'available' ? '✅ ว่าง' : room.status === 'occupied' ? '🔴 มีผู้เข้าพัก' : '🔧 ซ่อมบำรุง'}
+            </span>
+            ${maintenanceHTML}
+            <div class="room-actions">
+              <button onclick="updateRoomStatus('${room.id}', 'available')" 
+                      style="background: #28a745; color: white;" 
+                      ${room.status === 'available' ? 'disabled' : ''}>
+                ✅ ว่าง
+              </button>
+              <button onclick="updateRoomStatus('${room.id}', 'occupied')" 
+                      style="background: #ffc107; color: #333;" 
+                      ${room.status === 'occupied' ? 'disabled' : ''}>
+                🔴 มีผู้พัก
+              </button>
+              <button onclick="openMaintenanceModal('${room.id}', '${room.room_number}')" 
+                      style="background: #dc3545; color: white;">
+                🔧 ซ่อมบำรุง
+              </button>
+            </div>
+            ${showCompleteButton ? `
+              <button onclick="openCompleteModal('${room.id}', '${room.room_number}')" class="btn-complete-maintenance">
+                ✅ บันทึกซ่อมเสร็จ
+              </button>
+            ` : ''}
+            <button onclick="openHistoryModal('${room.id}', '${room.room_number}')" class="btn-history">
+              📋 ดูประวัติการซ่อม
+            </button>
+            <button onclick="addRoomNote('${room.id}')" 
+                    style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+              📝 เพิ่มหมายเหตุ
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== Maintenance Modal Functions ====================
+    function openMaintenanceModal(roomId, roomNumber) {
+      currentMaintenanceRoomId = roomId;
+      document.getElementById('modalRoomNumber').textContent = roomNumber;
+      document.getElementById('maintenanceModal').classList.add('active');
+      
+      // Reset form
+      document.querySelectorAll('.maintenance-item').forEach(item => {
+        item.classList.remove('selected');
+        item.querySelector('input').checked = false;
+      });
+      document.getElementById('customIssue').value = '';
+      
+      // Reset priority to medium
+      document.querySelectorAll('.priority-option').forEach(opt => opt.classList.remove('selected'));
+      document.querySelector('.priority-option.medium').classList.add('selected');
+      selectedPriority = 'medium';
+    }
+
+    function closeMaintenanceModal() {
+      document.getElementById('maintenanceModal').classList.remove('active');
+      currentMaintenanceRoomId = null;
+    }
+
+    function toggleItem(element) {
+      element.classList.toggle('selected');
+      const checkbox = element.querySelector('input');
+      checkbox.checked = !checkbox.checked;
+    }
+
+    function selectPriority(element, priority) {
+      document.querySelectorAll('.priority-option').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedPriority = priority;
+    }
+
+    async function confirmMaintenance() {
+      const selectedItems = [];
+      document.querySelectorAll('.maintenance-item.selected input').forEach(input => {
+        selectedItems.push(input.value);
+      });
+
+      const customIssue = document.getElementById('customIssue').value.trim();
+      if (customIssue) {
+        selectedItems.push(customIssue);
+      }
+
+      if (selectedItems.length === 0) {
+        alert('❌ กรุณาเลือกรายการที่ต้องซ่อมอย่างน้อย 1 รายการ');
+        return;
+      }
+
+      const priorityText = {
+        low: 'ปกติ',
+        medium: 'ปานกลาง',
+        high: 'เร่งด่วน'
+      };
+
+      if (!confirm(`ยืนยันแจ้งซ่อมรายการต่อไปนี้?\n\n${selectedItems.join('\n')}\n\nระดับความเร่งด่วน: ${priorityText[selectedPriority]}`)) {
+        return;
+      }
+
+      try {
+        const reportedDate = new Date().toISOString();
+        const maintenanceData = {
+          issues: selectedItems,
+          priority: selectedPriority,
+          date: new Date().toLocaleDateString('th-TH', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        };
+
+        // 1. บันทึกลงตาราง maintenance_history
+        await fetchAPI('/maintenance_history', {
+          method: 'POST',
+          body: JSON.stringify({
+            room_id: currentMaintenanceRoomId,
+            issues: selectedItems,
+            priority: selectedPriority,
+            reported_date: reportedDate,
+            status: 'pending'
+          })
+        });
+
+        // 2. อัพเดทสถานะห้อง
+        await fetchAPI(`/rooms/${currentMaintenanceRoomId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ 
+            status: 'maintenance',
+            notes: JSON.stringify(maintenanceData)
+          })
+        });
+
+        alert('✅ แจ้งซ่อมบำรุงสำเร็จ');
+        closeMaintenanceModal();
+        loadRooms();
+
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+      }
+    }
+
+    // ==================== History Modal Functions ====================
+    async function openHistoryModal(roomId, roomNumber) {
+      currentHistoryRoomId = roomId;
+      document.getElementById('historyRoomNumber').textContent = roomNumber;
+      document.getElementById('historyModal').classList.add('active');
+      
+      // Load history
+      await loadMaintenanceHistory(roomId);
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyModal').classList.remove('active');
+      currentHistoryRoomId = null;
+    }
+
+    async function loadMaintenanceHistory(roomId) {
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = '<div class="loading">กำลังโหลดประวัติ...</div>';
+
+      try {
+        const history = await fetchAPI(`/maintenance_history?room_id=${roomId}&status=completed`);
+        
+        if (history.length === 0) {
+          historyList.innerHTML = '<div class="history-empty">📭 ยังไม่มีประวัติการซ่อม</div>';
+          return;
+        }
+
+        const statusText = {
+          pending: '⏳ รอดำเนินการ',
+          in_progress: '🔧 กำลังซ่อม',
+          completed: '✅ เสร็จสิ้น'
+        };
+
+        const priorityText = {
+          low: '🟢 ปกติ',
+          medium: '🟡 ปานกลาง',
+          high: '🔴 เร่งด่วน'
+        };
+
+        historyList.innerHTML = history.map(item => `
+          <div class="history-item ${item.status}">
+            <div class="history-item-header">
+              <span class="history-item-date">
+                📅 แจ้งเมื่อ: ${formatDateTime(item.reported_date)}
+              </span>
+              <span class="history-item-status history-status-${item.status}">
+                ${statusText[item.status] || item.status}
+              </span>
+            </div>
+            <div class="history-item-issues">
+              <strong>รายการซ่อม:</strong><br>
+              ${(item.issues || []).map(issue => `<span class="maintenance-badge">${issue}</span>`).join('')}
+            </div>
+            <div style="font-size: 0.85rem; color: #666;">
+              <span class="priority-badge priority-${item.priority}">${priorityText[item.priority] || '-'}</span>
+            </div>
+            ${item.status === 'completed' ? `
+              <div class="history-item-tech">
+                👷 <strong>ช่าง:</strong> ${item.technician_name || '-'}<br>
+                📅 <strong>ซ่อมเสร็จ:</strong> ${item.completed_date ? formatDateTime(item.completed_date) : '-'}
+                ${item.notes ? `<br>📝 <strong>หมายเหตุ:</strong> ${item.notes}` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+
+      } catch (error) {
+        historyList.innerHTML = `<div class="error">❌ โหลดประวัติไม่สำเร็จ: ${error.message}</div>`;
+      }
+    }
+
+    function formatDateTime(dateString) {
+      if (!dateString) return '-';
+      return new Date(dateString).toLocaleDateString('th-TH', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    // ==================== Complete Modal Functions ====================
+    async function openCompleteModal(roomId, roomNumber) {
+      currentCompleteRoomId = roomId;
+      document.getElementById('completeRoomNumber').textContent = roomNumber;
+      
+      // Get current maintenance issues
+      const room = allRooms.find(r => r.id === roomId);
+      let issuesHTML = '';
+      
+      if (room && room.notes) {
+        try {
+          const data = JSON.parse(room.notes);
+          if (data.issues) {
+            issuesHTML = `
+              <div class="maintenance-list">
+                <div class="maintenance-list-title">🔧 รายการที่ซ่อม:</div>
+                ${data.issues.map(issue => `<span class="maintenance-badge">${issue}</span>`).join('')}
+              </div>
+            `;
+          }
+        } catch (e) {
+          // Ignore parse error
+        }
+      }
+      
+      document.getElementById('currentIssues').innerHTML = issuesHTML;
+      document.getElementById('technicianName').value = '';
+      document.getElementById('completeNotes').value = '';
+      
+      // Find the pending maintenance record
+      try {
+        const records = await fetchAPI(`/maintenance_history?room_id=${roomId}&status=pending`);
+        if (records.length > 0) {
+          currentMaintenanceRecordId = records[0].id;
+        }
+      } catch (e) {
+        console.error('Error finding maintenance record:', e);
+      }
+      
+      document.getElementById('completeModal').classList.add('active');
+    }
+
+    function closeCompleteModal() {
+      document.getElementById('completeModal').classList.remove('active');
+      currentCompleteRoomId = null;
+      currentMaintenanceRecordId = null;
+    }
+
+    async function confirmComplete() {
+      const technicianName = document.getElementById('technicianName').value.trim();
+      const notes = document.getElementById('completeNotes').value.trim();
+
+      if (!technicianName) {
+        alert('❌ กรุณากรอกชื่อช่าง/บริษัทที่ซ่อม');
+        return;
+      }
+
+      if (!confirm('ยืนยันบันทึกการซ่อมเสร็จสิ้น?')) {
+        return;
+      }
+
+      try {
+        const completedDate = new Date().toISOString();
+
+        // 1. อัพเดทประวัติการซ่อม
+        if (currentMaintenanceRecordId) {
+          await fetchAPI(`/maintenance_history/${currentMaintenanceRecordId}`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              status: 'completed',
+              completed_date: completedDate,
+              technician_name: technicianName,
+              notes: notes || null
+            })
+          });
+        }
+
+        // 2. เปลี่ยนสถานะห้องเป็นว่าง
+        await fetchAPI(`/rooms/${currentCompleteRoomId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ 
+            status: 'available',
+            notes: ''
+          })
+        });
+
+        alert('✅ บันทึกซ่อมเสร็จสิ้นเรียบร้อย');
+        closeCompleteModal();
+        loadRooms();
+
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+      }
+    }
+
+    // ==================== Room Status Functions ====================
+    async function updateRoomStatus(roomId, newStatus) {
+      if (newStatus === 'maintenance') {
+        const room = allRooms.find(r => r.id === roomId);
+        openMaintenanceModal(roomId, room.room_number);
+        return;
+      }
+
+      const statusText = {
+        available: 'ว่าง',
+        occupied: 'มีผู้เข้าพัก'
+      };
+
+      if (!confirm(`ต้องการเปลี่ยนสถานะเป็น "${statusText[newStatus]}" หรือไม่?`)) {
+        return;
+      }
+
+      try {
+        await fetchAPI(`/rooms/${roomId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: newStatus, notes: '' })
+        });
+
+        alert('✅ อัพเดทสถานะห้องสำเร็จ');
+        loadRooms();
+
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+      }
+    }
+
+    // ==================== Room Note Functions ====================
+    async function addRoomNote(roomId) {
+      const note = prompt('กรอกหมายเหตุห้อง:');
+      
+      if (note === null) return;
+
+      try {
+        const room = allRooms.find(r => r.id === roomId);
+        await fetchAPI(`/rooms/${roomId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ notes: note, status: room.status })
+        });
+
+        alert('✅ บันทึกหมายเหตุสำเร็จ');
+        loadRooms();
+
+      } catch (error) {
+        alert('❌ เกิดข้อผิดพลาด: ' + error.message);
+      }
+    }
+
+    // ==================== Modal Event Listeners ====================
+    // Close modals when clicking outside
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+        }
+      });
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+          overlay.classList.remove('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบจองห้องพัก - โรงแรม</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🏨 ระบบจองห้องพักโรงแรม</h1>
+      <p>ยินดีต้อนรับสู่ระบบจองห้องพักออนไลน์</p>
+    </div>
+  </header>
+
+  <nav>
+  <div class="container">
+    <ul>
+      <li><a href="index.html">🏠 หน้าแรก</a></li>
+      <li><a href="rooms.html">🛏️ ดูห้องพัก</a></li>
+      <li><a href="admin/index.html">👨‍💼 Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+  <main class="container">
+    <div class="search-form">
+      <h2 style="margin-bottom: 1.5rem; color: #667eea;">🔍 ค้นหาห้องพัก</h2>
+      <form id="searchForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>วันเช็คอิน</label>
+            <input type="date" id="checkIn" required>
+          </div>
+          <div class="form-group">
+            <label>วันเช็คเอาท์</label>
+            <input type="date" id="checkOut" required>
+          </div>
+          <div class="form-group">
+            <label>จำนวนผู้เข้าพัก</label>
+            <input type="number" id="guests" min="1" value="2">
+          </div>
+        </div>
+        <button type="submit" class="btn">ค้นหาห้องว่าง</button>
+      </form>
+    </div>
+
+    <div id="results"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('checkIn').setAttribute('min', today);
+    document.getElementById('checkOut').setAttribute('min', today);
+
+    // Update checkout min date when checkin changes
+    document.getElementById('checkIn').addEventListener('change', function() {
+      const checkInDate = new Date(this.value);
+      checkInDate.setDate(checkInDate.getDate() + 1);
+      const minCheckOut = checkInDate.toISOString().split('T')[0];
+      document.getElementById('checkOut').setAttribute('min', minCheckOut);
+    });
+
+    // Handle form submission
+    document.getElementById('searchForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const checkIn = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const guests = document.getElementById('guests').value;
+
+      if (!checkIn || !checkOut) {
+        alert('กรุณาเลือกวันเช็คอินและเช็คเอาท์');
+        return;
+      }
+
+      // Redirect to rooms page with search params
+      window.location.href = `rooms.html?check_in=${checkIn}&check_out=${checkOut}&guests=${guests}`;
+    });
+  </script>
+</body>
+</html>

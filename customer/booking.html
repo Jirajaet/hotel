@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองห้องพัก | The Oke Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">The Oke</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="rooms.html">ห้องพัก</a></li>
+                <li><a href="check-booking.html">เช็คการจอง</a></li>
+            </ul>
+            <a href="rooms.html" class="btn btn-primary">จองเลย</a>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>จองห้องพัก</h1>
+            <p>กรอกข้อมูลเพื่อยืนยันการจอง</p>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container">
+                <!-- Booking Form -->
+                <div class="booking-form-card">
+                    <h2>ข้อมูลผู้เข้าพัก</h2>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">ชื่อ *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="ชื่อ">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">นามสกุล *</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="นามสกุล">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">อีเมล *</label>
+                                <input type="email" id="email" name="email" required placeholder="example@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">เบอร์โทรศัพท์ *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="08X-XXX-XXXX">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="idCard">เลขบัตรประชาชน / หนังสือเดินทาง *</label>
+                            <input type="text" id="idCard" name="idCard" required placeholder="X-XXXX-XXXXX-XX-X">
+                        </div>
+
+                        <h2 style="margin-top: 2rem;">รายละเอียดการเข้าพัก</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkInDate">วันเช็คอิน *</label>
+                                <input type="date" id="checkInDate" name="checkInDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkOutDate">วันเช็คเอาท์ *</label>
+                                <input type="date" id="checkOutDate" name="checkOutDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guests">จำนวนผู้เข้าพัก *</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="1">1 คน</option>
+                                    <option value="2" selected>2 คน</option>
+                                    <option value="3">3 คน</option>
+                                    <option value="4">4 คน</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="roomSelect">ห้องพัก *</label>
+                                <select id="roomSelect" name="roomId" required>
+                                    <option value="">-- เลือกห้อง --</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequest">ความต้องการพิเศษ (ถ้ามี)</label>
+                            <textarea id="specialRequest" name="specialRequest" rows="3" placeholder="เช่น ต้องการเตียงเสริม, ห้องชั้นล่าง ฯลฯ"></textarea>
+                        </div>
+
+                        <h2 style="margin-top: 2rem;">วิธีชำระเงิน</h2>
+                        
+                        <div class="form-group">
+                            <label>เลือกวิธีชำระเงิน *</label>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="transfer" checked>
+                                    <span class="payment-label">
+                                        <span class="payment-icon">🏦</span>
+                                        <span>โอนเงินผ่านธนาคาร</span>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="promptpay">
+                                    <span class="payment-label">
+                                        <span class="payment-icon">📱</span>
+                                        <span>พร้อมเพย์ (PromptPay)</span>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="counter">
+                                    <span class="payment-label">
+                                        <span class="payment-icon">🏨</span>
+                                        <span>ชำระที่โรงแรม</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                <span>ฉันยอมรับ <a href="#" class="link">ข้อกำหนดและเงื่อนไข</a> ของโรงแรม</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            ยืนยันการจอง
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="booking-summary" id="bookingSummary">
+                    <h3>สรุปการจอง</h3>
+                    
+                    <div class="summary-room" id="summaryRoom">
+                        <div class="summary-room-image">
+                            <span>🛏️</span>
+                        </div>
+                        <div class="summary-room-info">
+                            <h4 id="summaryRoomName">กรุณาเลือกห้อง</h4>
+                            <p id="summaryRoomType">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span class="label">วันเช็คอิน</span>
+                            <span class="value" id="summaryCheckIn">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">วันเช็คเอาท์</span>
+                            <span class="value" id="summaryCheckOut">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">จำนวนคืน</span>
+                            <span class="value" id="summaryNights">0 คืน</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">ผู้เข้าพัก</span>
+                            <span class="value" id="summaryGuests">2 คน</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">ราคาต่อคืน</span>
+                            <span class="value" id="summaryPricePerNight">฿0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="label">ราคารวมทั้งหมด</span>
+                            <span class="amount" id="summaryTotal">฿0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-note">
+                        <p>💡 <strong>หมายเหตุ:</strong></p>
+                        <ul>
+                            <li>เช็คอินเวลา 14:00 น.</li>
+                            <li>เช็คเอาท์เวลา 12:00 น.</li>
+                            <li>ยกเลิกฟรีก่อน 24 ชม.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🏨</span>
+                        <span class="logo-text">The Oke</span>
+                    </a>
+                    <p>พักผ่อนอย่างสบายใจ ในราคาที่คุณสัมผัสได้</p>
+                </div>
+                <div class="footer-links">
+                    <h4>ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="rooms.html">ห้องพัก</a></li>
+                        <li><a href="check-booking.html">เช็คการจอง</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>ติดต่อเรา</h4>
+                    <ul>
+                        <li>📍 123 ถนนสุขใจ, กรุงเทพฯ</li>
+                        <li>📞 02-123-4567</li>
+                        <li>✉️ info@theoke.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Oke Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/booking.js"></script>
+
+    <style>
+        /* Additional styles for booking page */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        
+        .payment-option {
+            cursor: pointer;
+        }
+        
+        .payment-option input {
+            display: none;
+        }
+        
+        .payment-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            transition: var(--transition-fast);
+        }
+        
+        .payment-option input:checked + .payment-label {
+            border-color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .payment-icon {
+            font-size: 1.5rem;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+        }
+        
+        .checkbox-label .link {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        
+        .summary-note {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .summary-note ul {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .summary-note li {
+            list-style: disc;
+            color: var(--gray-600);
+            margin-bottom: 0.25rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-summary {
+                position: static;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oke Hotel | จองห้องพักออนไลน์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">The Oke</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">หน้าแรก</a></li>
+                <li><a href="rooms.html">ห้องพัก</a></li>
+                <li><a href="check-booking.html">เช็คการจอง</a></li>
+            </ul>
+            <a href="rooms.html" class="btn btn-primary">จองเลย</a>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="hero-welcome">ยินดีต้อนรับสู่</span>
+                <span class="hero-hotel-name">The Oke Hotel</span>
+            </h1>
+            <p class="hero-subtitle">พักผ่อนอย่างสบายใจ ในราคาที่คุณสัมผัสได้</p>
+            
+            <!-- Search Box -->
+            <div class="search-box">
+                <h3 class="search-title">ค้นหาห้องว่าง</h3>
+                <form class="search-form" id="searchForm">
+                    <div class="form-group">
+                        <label for="checkIn">วันเช็คอิน</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">วันเช็คเอาท์</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">จำนวนผู้เข้าพัก</label>
+                        <select id="guests" name="guests">
+                            <option value="1">1 คน</option>
+                            <option value="2" selected>2 คน</option>
+                            <option value="3">3 คน</option>
+                            <option value="4">4 คน</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        ค้นหา
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>เลื่อนลง</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Room Types Section -->
+    <section class="room-types">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ห้องพักของเรา</span>
+                <h2 class="section-title">เลือกห้องพักที่ใช่สำหรับคุณ</h2>
+                <p class="section-subtitle">ห้องพักคุณภาพ สะอาด สะดวกสบาย พร้อมสิ่งอำนวยความสะดวกครบครัน</p>
+            </div>
+            
+            <div class="room-cards">
+                <!-- Standard Room -->
+                <div class="room-card" data-aos="fade-up">
+                    <div class="room-image">
+                        <div class="room-placeholder">
+                            <span class="room-icon">🛏️</span>
+                        </div>
+                        <div class="room-badge">ยอดนิยม</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 class="room-name">Standard Room</h3>
+                        <p class="room-desc">ห้องมาตรฐาน เหมาะสำหรับ 2 คน</p>
+                        <div class="room-amenities">
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> WiFi ฟรี</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg> TV</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> รับ 2 คน</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">฿800</span>
+                                <span class="price-unit">/คืน</span>
+                            </div>
+                            <a href="rooms.html?type=standard" class="btn btn-outline">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deluxe Room -->
+                <div class="room-card featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="room-image">
+                        <div class="room-placeholder deluxe">
+                            <span class="room-icon">🛏️</span>
+                        </div>
+                        <div class="room-badge premium">แนะนำ</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 class="room-name">Deluxe Room</h3>
+                        <p class="room-desc">ห้องดีลักซ์ กว้างขวาง พร้อมวิวสวย</p>
+                        <div class="room-amenities">
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> WiFi ฟรี</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg> TV</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> รับ 2 คน</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">฿1,200</span>
+                                <span class="price-unit">/คืน</span>
+                            </div>
+                            <a href="rooms.html?type=deluxe" class="btn btn-outline">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite Room -->
+                <div class="room-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="room-image">
+                        <div class="room-placeholder suite">
+                            <span class="room-icon">👑</span>
+                        </div>
+                        <div class="room-badge luxury">หรูหรา</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 class="room-name">Suite Room</h3>
+                        <p class="room-desc">ห้องสวีท หรูหรา เหมาะสำหรับครอบครัว</p>
+                        <div class="room-amenities">
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> WiFi ฟรี</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg> TV</span>
+                            <span class="amenity"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> รับ 4 คน</span>
+                        </div>
+                        <div class="room-footer">
+                            <div class="room-price">
+                                <span class="price-amount">฿2,000</span>
+                                <span class="price-unit">/คืน</span>
+                            </div>
+                            <a href="rooms.html?type=suite" class="btn btn-outline">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-all-rooms">
+                <a href="rooms.html" class="btn btn-primary btn-lg">ดูห้องพักทั้งหมด</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ทำไมต้องเลือกเรา</span>
+                <h2 class="section-title">สิ่งที่คุณจะได้รับ</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>ทำเลดี</h3>
+                    <p>ตั้งอยู่ใจกลางเมือง เดินทางสะดวก ใกล้แหล่งท่องเที่ยว</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>สะอาด</h3>
+                    <p>ห้องพักสะอาด ผ่านมาตรฐานความสะอาดทุกครั้ง</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>ราคาดี</h3>
+                    <p>ราคาคุ้มค่า เหมาะกับทุกงบประมาณ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛎️</div>
+                    <h3>บริการดี</h3>
+                    <p>พนักงานเป็นกันเอง พร้อมให้บริการ 24 ชั่วโมง</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>พร้อมจองห้องพักแล้วหรือยัง?</h2>
+                <p>จองง่าย สะดวก รวดเร็ว ผ่านระบบออนไลน์</p>
+                <a href="rooms.html" class="btn btn-white btn-lg">จองเลย</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🏨</span>
+                        <span class="logo-text">The Oke</span>
+                    </a>
+                    <p>พักผ่อนอย่างสบายใจ ในราคาที่คุณสัมผัสได้</p>
+                </div>
+                <div class="footer-links">
+                    <h4>ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="rooms.html">ห้องพัก</a></li>
+                        <li><a href="check-booking.html">เช็คการจอง</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>ติดต่อเรา</h4>
+                    <ul>
+                        <li>📍 123 ถนนสุขใจ, กรุงเทพฯ</li>
+                        <li>📞 02-123-4567</li>
+                        <li>✉️ info@theoke.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Oke Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

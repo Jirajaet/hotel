@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เช็คการจอง | The Oke Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">The Oke</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="rooms.html">ห้องพัก</a></li>
+                <li><a href="check-booking.html" class="active">เช็คการจอง</a></li>
+            </ul>
+            <a href="rooms.html" class="btn btn-primary">จองเลย</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>เช็คสถานะการจอง</h1>
+            <p>ค้นหาและตรวจสอบการจองของคุณ</p>
+        </div>
+    </section>
+
+    <!-- Check Booking Section -->
+    <section class="check-booking-section">
+        <div class="container">
+            <!-- Search Form -->
+            <div class="check-form-card">
+                <h2>🔍 ค้นหาการจอง</h2>
+                <p>กรอกหมายเลขการจองหรืออีเมลที่ใช้ในการจอง</p>
+                
+                <form id="checkForm">
+                    <div class="form-group">
+                        <label for="searchBookingId">หมายเลขการจอง</label>
+                        <input type="text" id="searchBookingId" name="bookingId" placeholder="เช่น BK-ABC123">
+                    </div>
+                    <div class="form-divider">
+                        <span>หรือ</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchEmail">อีเมล</label>
+                        <input type="email" id="searchEmail" name="email" placeholder="example@email.com">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        ค้นหาการจอง
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div class="booking-result hidden" id="bookingResult">
+                <div class="result-header">
+                    <h3>📋 รายละเอียดการจอง</h3>
+                    <span class="booking-status" id="bookingStatus">รอยืนยัน</span>
+                </div>
+                
+                <div class="result-content">
+                    <div class="result-section">
+                        <h4>ข้อมูลการจอง</h4>
+                        <div class="detail-row">
+                            <span class="label">หมายเลขการจอง</span>
+                            <span class="value" id="resultBookingId">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">วันที่จอง</span>
+                            <span class="value" id="resultBookingDate">-</span>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>ข้อมูลผู้เข้าพัก</h4>
+                        <div class="detail-row">
+                            <span class="label">ชื่อ-นามสกุล</span>
+                            <span class="value" id="resultGuestName">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">อีเมล</span>
+                            <span class="value" id="resultEmail">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">เบอร์โทร</span>
+                            <span class="value" id="resultPhone">-</span>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>ข้อมูลห้องพัก</h4>
+                        <div class="detail-row">
+                            <span class="label">ห้องพัก</span>
+                            <span class="value" id="resultRoom">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">ประเภท</span>
+                            <span class="value" id="resultRoomType">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">วันเช็คอิน</span>
+                            <span class="value" id="resultCheckIn">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">วันเช็คเอาท์</span>
+                            <span class="value" id="resultCheckOut">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">จำนวนคืน</span>
+                            <span class="value" id="resultNights">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">ผู้เข้าพัก</span>
+                            <span class="value" id="resultGuests">-</span>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>การชำระเงิน</h4>
+                        <div class="detail-row">
+                            <span class="label">วิธีชำระเงิน</span>
+                            <span class="value" id="resultPayment">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">ราคารวม</span>
+                            <span class="value" id="resultTotal" style="font-weight: 600; color: #667eea;">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">สถานะการชำระ</span>
+                            <span class="value" id="resultPaymentStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-outline" onclick="window.print()">🖨️ พิมพ์</button>
+                    <button class="btn btn-outline cancel-btn" id="cancelBtn">❌ ยกเลิกการจอง</button>
+                </div>
+            </div>
+
+            <!-- No Result -->
+            <div class="no-results hidden" id="noResult">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h3>ไม่พบข้อมูลการจอง</h3>
+                <p>กรุณาตรวจสอบหมายเลขการจองหรืออีเมลอีกครั้ง</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🏨</span>
+                        <span class="logo-text">The Oke</span>
+                    </a>
+                    <p>พักผ่อนอย่างสบายใจ ในราคาที่คุณสัมผัสได้</p>
+                </div>
+                <div class="footer-links">
+                    <h4>ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="rooms.html">ห้องพัก</a></li>
+                        <li><a href="check-booking.html">เช็คการจอง</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>ติดต่อเรา</h4>
+                    <ul>
+                        <li>📍 123 ถนนสุขใจ, กรุงเทพฯ</li>
+                        <li>📞 02-123-4567</li>
+                        <li>✉️ info@theoke.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Oke Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/check-booking.js"></script>
+
+    <style>
+        .form-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .form-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+        .form-divider span {
+            background: white;
+            padding: 0 1rem;
+            color: #9ca3af;
+            position: relative;
+        }
+        
+        .result-content {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .result-section {
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .result-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .result-section h4 {
+            font-size: 0.9rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .cancel-btn {
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+        .cancel-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .result-actions {
+                flex-direction: column;
+            }
+            .result-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันการจอง | The Oke Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">The Oke</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="rooms.html">ห้องพัก</a></li>
+                <li><a href="check-booking.html">เช็คการจอง</a></li>
+            </ul>
+            <a href="rooms.html" class="btn btn-primary">จองเลย</a>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-card" id="confirmationCard">
+                <div class="confirmation-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                
+                <h1>การจองสำเร็จ!</h1>
+                <p>ขอบคุณที่เลือกใช้บริการ The Oke Hotel</p>
+                
+                <div class="booking-number">
+                    <span>หมายเลขการจอง</span>
+                    <strong id="bookingId">BK-XXXXXX</strong>
+                </div>
+                
+                <div class="confirmation-details">
+                    <h3>รายละเอียดการจอง</h3>
+                    <div class="detail-row">
+                        <span class="label">ชื่อผู้จอง</span>
+                        <span class="value" id="confirmName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">ห้องพัก</span>
+                        <span class="value" id="confirmRoom">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">ประเภท</span>
+                        <span class="value" id="confirmType">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">วันเช็คอิน</span>
+                        <span class="value" id="confirmCheckIn">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">วันเช็คเอาท์</span>
+                        <span class="value" id="confirmCheckOut">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">จำนวนคืน</span>
+                        <span class="value" id="confirmNights">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">ผู้เข้าพัก</span>
+                        <span class="value" id="confirmGuests">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">ราคารวม</span>
+                        <span class="value" id="confirmTotal" style="font-weight: 600; color: #667eea;">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">วิธีชำระเงิน</span>
+                        <span class="value" id="confirmPayment">-</span>
+                    </div>
+                </div>
+
+                <div class="payment-instructions" id="paymentInstructions">
+                    <h3>📋 ขั้นตอนการชำระเงิน</h3>
+                    <div class="instruction-content" id="instructionContent"></div>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <a href="index.html" class="btn btn-outline">กลับหน้าแรก</a>
+                    <a href="check-booking.html" class="btn btn-primary">เช็คสถานะการจอง</a>
+                </div>
+            </div>
+
+            <div class="confirmation-card hidden" id="errorCard">
+                <div class="confirmation-icon" style="background: rgba(239, 68, 68, 0.1);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <h1>ไม่พบข้อมูลการจอง</h1>
+                <p>กรุณาทำการจองใหม่อีกครั้ง</p>
+                <div class="confirmation-actions" style="margin-top: 2rem;">
+                    <a href="rooms.html" class="btn btn-primary">เลือกห้องพัก</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">🏨</span>
+                        <span class="logo-text">The Oke</span>
+                    </a>
+                    <p>พักผ่อนอย่างสบายใจ ในราคาที่คุณสัมผัสได้</p>
+                </div>
+                <div class="footer-links">
+                    <h4>ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="index.html">หน้าแรก</a></li>
+                        <li><a href="rooms.html">ห้องพัก</a></li>
+                        <li><a href="check-booking.html">เช็คการจอง</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>ติดต่อเรา</h4>
+                    <ul>
+                        <li>📍 123 ถนนสุขใจ, กรุงเทพฯ</li>
+                        <li>📞 02-123-4567</li>
+                        <li>✉️ info@theoke.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Oke Hotel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/confirmation.js"></script>
+
+    <style>
+        .payment-instructions {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border: 1px solid #667eea30;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .payment-instructions h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+        .instruction-content {
+            font-size: 0.9rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+        .instruction-content p {
+            margin-bottom: 0.5rem;
+        }
+        .bank-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        .bank-info p {
+            margin: 0.25rem 0;
+        }
+    </style>
+</body>
+</html>

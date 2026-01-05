@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติการจองของลูกค้า - Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .customer-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .customer-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    .info-item {
+      text-align: center;
+    }
+    .info-label {
+      opacity: 0.9;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .info-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e0e0e0;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 25px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #667eea;
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px #667eea;
+    }
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .booking-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      color: #666;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>👤 ประวัติการจองของลูกค้า</h1>
+      <p>ดูข้อมูลและประวัติการจองทั้งหมด</p>
+    </div>
+  </header>
+
+ <nav>
+  <div class="container">
+    <ul>
+      <li><a href="../index.html">🏠 กลับหน้าแรก</a></li>
+      <li><a href="index.html">📊 Dashboard</a></li>
+      <li><a href="bookings.html">📝 จัดการการจอง</a></li>
+      <li><a href="rooms.html">🛏️ จัดการห้องพัก</a></li>
+      <li><a href="reports.html">📊 รายงาน</a></li>
+      <li><a href="search.html">🔍 ค้นหา</a></li>
+      <li><a href="customer-history.html">👤 ประวัติลูกค้า</a></li>
+      <li><a href="#" onclick="logout(); return false;" style="color: #ff6b6b;">🚪 ออกจากระบบ</a></li>
+    </ul>
+  </div>
+</nav>
+  <main class="container">
+    <!-- Search Customer -->
+    <div class="customer-card">
+      <h3 style="margin-bottom: 1rem; color: #667eea;">🔍 ค้นหาลูกค้า</h3>
+      <div style="display: flex; gap: 1rem;">
+        <input 
+          type="text" 
+          id="customerSearch" 
+          placeholder="ค้นหาด้วยชื่อ, เบอร์โทร หรืออีเมล..."
+          style="flex: 1; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 1rem;"
+        >
+        <button class="btn" onclick="searchCustomer()">ค้นหา</button>
+      </div>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">กำลังโหลดข้อมูล...</div>
+    <div id="error" class="error" style="display: none;"></div>
+
+    <!-- Customer Info -->
+    <div id="customerInfoSection" style="display: none;">
+      <div class="customer-card">
+        <h3 style="margin-bottom: 1.5rem; color: #667eea;">📊 สถิติลูกค้า</h3>
+        <div class="customer-info" id="customerStats"></div>
+      </div>
+
+      <!-- Booking History -->
+      <div class="customer-card">
+        <h3 style="margin-bottom: 1.5rem; color: #667eea;">📋 ประวัติการจอง</h3>
+        <div class="timeline" id="bookingTimeline"></div>
+      </div>
+    </div>
+
+    <div id="noResults" class="customer-card" style="display: none; text-align: center; padding: 3rem;">
+      <h3 style="color: #999;">ไม่พบข้อมูลลูกค้า</h3>
+      <p style="color: #999;">กรุณาค้นหาด้วยชื่อ, เบอร์โทร หรืออีเมล</p>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    // Check if phone parameter exists in URL
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const phone = urlParams.get('phone');
+      
+      if (phone) {
+        document.getElementById('customerSearch').value = phone;
+        searchCustomer();
+      }
+    });
+
+    async function searchCustomer() {
+      const query = document.getElementById('customerSearch').value.trim();
+      
+      if (!query) {
+        alert('กรุณากรอกข้อมูลที่ต้องการค้นหา');
+        return;
+      }
+
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      const customerInfoSection = document.getElementById('customerInfoSection');
+      const noResults = document.getElementById('noResults');
+
+      try {
+        loading.style.display = 'block';
+        error.style.display = 'none';
+        customerInfoSection.style.display = 'none';
+        noResults.style.display = 'none';
+
+        // Search for bookings
+        const response = await fetchAPI(`/bookings/search?query=${encodeURIComponent(query)}`);
+        
+        loading.style.display = 'none';
+
+        if (response.data.length === 0) {
+          noResults.style.display = 'block';
+          return;
+        }
+
+        displayCustomerHistory(response.data);
+
+      } catch (err) {
+        loading.style.display = 'none';
+        error.style.display = 'block';
+        error.textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+      }
+    }
+
+    function displayCustomerHistory(bookings) {
+      const customerInfoSection = document.getElementById('customerInfoSection');
+      const customerStats = document.getElementById('customerStats');
+      const bookingTimeline = document.getElementById('bookingTimeline');
+
+      customerInfoSection.style.display = 'block';
+
+      // Calculate statistics
+      const totalBookings = bookings.length;
+      const completedBookings = bookings.filter(b => b.status === 'checked_out').length;
+      const totalSpent = bookings
+        .filter(b => b.status !== 'cancelled')
+        .reduce((sum, b) => sum + parseFloat(b.total_price), 0);
+      const totalNights = bookings
+        .filter(b => b.status !== 'cancelled')
+        .reduce((sum, b) => sum + b.total_nights, 0);
+
+      // Get customer name
+      const customerName = bookings[0].guest_name || 'ลูกค้า';
+      const customerPhone = bookings[0].guest_phone || '-';
+      const customerEmail = bookings[0].guest_email || '-';
+
+      // Display stats
+      customerStats.innerHTML = `
+        <div class="info-item">
+          <div class="info-label">ชื่อลูกค้า</div>
+          <div class="info-value" style="font-size: 1.2rem;">👤 ${customerName}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">เบอร์โทร</div>
+          <div class="info-value" style="font-size: 1.2rem;">📞 ${customerPhone}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">อีเมล</div>
+          <div class="info-value" style="font-size: 1rem;">📧 ${customerEmail}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">จำนวนการจอง</div>
+          <div class="info-value">${totalBookings}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">เข้าพักสำเร็จ</div>
+          <div class="info-value">${completedBookings}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">จำนวนคืนทั้งหมด</div>
+          <div class="info-value">${totalNights}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">ยอดใช้จ่ายรวม</div>
+          <div class="info-value" style="font-size: 1.3rem;">${formatPrice(totalSpent)}</div>
+        </div>
+      `;
+
+      // Display booking timeline (sorted by date, newest first)
+      const sortedBookings = bookings.sort((a, b) => 
+        new Date(b.created_at) - new Date(a.created_at)
+      );
+
+      bookingTimeline.innerHTML = sortedBookings.map(booking => `
+        <div class="timeline-item">
+          <div class="booking-header">
+            <div>
+              <h4 style="color: #667eea; margin-bottom: 0.3rem;">
+                ${booking.booking_number}
+              </h4>
+              <div style="font-size: 0.9rem; color: #999;">
+                จองเมื่อ: ${formatDate(booking.created_at)}
+              </div>
+            </div>
+            <div style="text-align: right;">
+              ${getStatusBadge(booking.status)}
+              ${getPaymentBadge(booking.payment_status)}
+            </div>
+          </div>
+          <div class="booking-details">
+            <div>
+              <strong>🛏️ ห้อง:</strong><br>
+              ${booking.rooms?.room_number || '-'} (${booking.rooms?.room_types?.name || '-'})
+            </div>
+            <div>
+              <strong>📅 เช็คอิน:</strong><br>
+              ${formatDate(booking.check_in_date)}
+            </div>
+            <div>
+              <strong>📅 เช็คเอาท์:</strong><br>
+              ${formatDate(booking.check_out_date)}
+            </div>
+            <div>
+              <strong>🌙 จำนวนคืน:</strong><br>
+              ${booking.total_nights} คืน
+            </div>
+            <div>
+              <strong>👥 จำนวนผู้เข้าพัก:</strong><br>
+              ${booking.num_guests} คน
+            </div>
+            <div>
+              <strong>💰 ราคา:</strong><br>
+              <span style="color: #667eea; font-weight: bold; font-size: 1.1rem;">
+                ${formatPrice(booking.total_price)}
+              </span>
+            </div>
+          </div>
+          ${booking.special_requests ? `
+            <div style="margin-top: 1rem; padding: 0.8rem; background: #f8f9fa; border-radius: 5px;">
+              <strong>📝 ความต้องการพิเศษ:</strong><br>${booking.special_requests}
+            </div>
+          ` : ''}
+          ${booking.notes ? `
+            <div style="margin-top: 1rem; padding: 0.8rem; background: #fff3cd; border-radius: 5px;">
+              <strong>📌 หมายเหตุจากพนักงาน:</strong><br>${booking.notes}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
